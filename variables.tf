@@ -31,15 +31,10 @@ variable "fabric_capacities" {
     location               = optional(string, null)
     name                   = string
     resource_group_name    = optional(string, null)
-    sku = optional(list(object({
+    sku = optional(object({
       name = optional(string, "F2")     # F2, F4, F8, F16, F32, F64, F128, F256, F512, F1024, F2048. Defaults to F2.
       tier = optional(string, "Fabric") # Fabric is the only option right now. Defaults to Fabric.
-      })), [
-      {
-        name = "F2"
-        tier = "Fabric"
-      }
-    ])
+    }), {})                             # A blank object will give us all the internal object defaults if not defined, which we want in this case.
     tags = optional(map(string), {})
 
     ###### Role Assignments
